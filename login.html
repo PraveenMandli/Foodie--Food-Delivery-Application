@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Foodie</title>
+  <link rel="stylesheet" href="style1.css"> <!-- Use your CSS file -->
+</head>
+<body>
+ <div class="auth-container">
+  <h2>Login</h2>
+
+  <!-- Email & Password -->
+  <input type="email" id="login-email" placeholder="Email">
+  <input type="password" id="login-password" placeholder="Password">
+
+  <!-- Login Button -->
+  <button id="login-btn">Login</button>
+
+  <!-- Message for errors -->
+  <p id="message"></p>
+
+  <!-- Signup suggestion -->
+  <p>Don’t have an account? <a href="signup.html">Sign-Up</a></p>
+
+  <!-- OR separator -->
+
+  <!-- Google Login -->
+</div>
+
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAHtl5c-7bLpYPc19yu8WRE_AMn3zvwVRw",
+      authDomain: "swiggy-login-page.firebaseapp.com",
+      projectId: "swiggy-login-page",
+      storageBucket: "swiggy-login-page.firebasestorage.app",
+      messagingSenderId: "1096202687413",
+      appId: "1:1096202687413:web:b57a2e31244f125560fffc",
+      measurementId: "G-D4P90Z3CTK"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Email/password login
+    document.getElementById("login-btn").addEventListener("click", () => {
+      const email = document.getElementById("login-email").value;
+      const password = document.getElementById("login-password").value;
+
+      if (!email || !password) {
+        document.getElementById("message").innerText = "❌ Please enter email and password!";
+        return;
+      }
+
+      signInWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          document.getElementById("message").innerText = "✅ Login Successful! Redirecting...";
+          setTimeout(() => { window.location.href = "index.html#Services"; }, 1500);
+        })
+        .catch((error) => {
+          document.getElementById("message").innerText = `❌ ${error.message}`;
+        });
+    });
+
+    // Google login
+    document.getElementById("google-login-btn").addEventListener("click", () => {
+      const provider = new GoogleAuthProvider();
+      signInWithPopup(auth, provider)
+        .then((result) => {
+          document.getElementById("message").innerText = "✅ Google Login Successful! Redirecting...";
+          setTimeout(() => { window.location.href = "index.html"; }, 1500);
+        })
+        .catch((error) => {
+          document.getElementById("message").innerText = `❌ ${error.message}`;
+        });
+    });
+  </script>
+</body>
+</html>

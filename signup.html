@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Signup</h2>
+
+    <input type="email" id="signup-email" placeholder="Email" />
+    <input type="password" id="signup-password" placeholder="Password" />
+    <button id="signup-btn">Sign Up</button>
+
+    <p id="message"></p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAHtl5c-7bLpYPc19yu8WRE_AMn3zvwVRw",
+      authDomain: "swiggy-login-page.firebaseapp.com",
+      projectId: "swiggy-login-page",
+      storageBucket: "swiggy-login-page.firebasestorage.app",
+      messagingSenderId: "1096202687413",
+      appId: "1:1096202687413:web:b57a2e31244f125560fffc",
+      measurementId: "G-D4P90Z3CTK"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    document.getElementById("signup-btn").addEventListener("click", () => {
+      const email = document.getElementById("signup-email").value;
+      const password = document.getElementById("signup-password").value;
+
+      if (!email || !password) {
+        document.getElementById("message").innerText = "❌ Please enter email and password!";
+        return;
+      }
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          document.getElementById("message").innerText = "✅ Registered successfully! Redirecting to login...";
+          setTimeout(() => { window.location.href = "login.html"; }, 1500);
+        })
+        .catch((error) => {
+          // If email already in use, show message and redirect to login
+          if (error.code === "auth/email-already-in-use") {
+            document.getElementById("message").innerText = "⚠️ Email already in use! Redirecting to login...";
+            setTimeout(() => { window.location.href = "login.html"; }, 1500);
+          } else {
+            document.getElementById("message").innerText = `❌ ${error.message}`;
+          }
+        });
+    });
+
+    // Optional Google login
+    window.googleLogin = () => {
+      const provider = new GoogleAuthProvider();
+      signInWithPopup(auth, provider)
+        .then((result) => {
+          document.getElementById("message").innerText = "✅ Google Login Successful! Redirecting...";
+          setTimeout(() => { window.location.href = "index.html"; }, 1500);
+        })
+        .catch((error) => {
+          document.getElementById("message").innerText = `❌ ${error.message}`;
+        });
+    };
+  </script>
+</body>
+</html>
